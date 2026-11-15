@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>LM Runner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M36 9 20 34h10l-3 21 17-27H33z' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=20261112">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-3.2-.6L3 21l1.7-4.8A8.2 8.2 0 0 1 3.5 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></symbol>
+    <symbol id="i-models" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+    <symbol id="i-quant" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-jobs" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14.5 3.5l-5 17"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9V3Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 4H5v16h4V4ZM19 4h-4v16h4V4Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 4.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 18v3M18 18v3M6 10h4v4H6z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 3l4 4M15 5l4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></symbol>
+    <symbol id="i-chevrondown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevronleft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevronright" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6M9 14h6"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-head">
+        <a class="brand" id="brandHome" href="#/chat" aria-label="LM Runner home">
+          <span class="brand-mark"><svg><use href="#i-zap"/></svg></span>
+          <span class="brand-text">LM <b>Runner</b><small>local AI studio</small></span>
+        </a>
+        <button class="icon-btn sidebar-collapse" id="sidebarCollapse" title="Minimize sidebar"><svg><use href="#i-chevronleft"/></svg></button>
+        <button class="icon-btn mobile-only" id="sidebarClose" title="Close sidebar"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <button class="btn primary side-new" id="newChatBtn"><svg><use href="#i-plus"/></svg>New chat</button>
+
+      <nav class="main-nav side-nav" id="mainNav">
+        <button data-view="chat" class="nav-btn active"><svg><use href="#i-chat"/></svg><span>Chat</span></button>
+        <button data-view="models" class="nav-btn"><svg><use href="#i-models"/></svg><span>Models</span></button>
+        <button data-view="quantize" class="nav-btn"><svg><use href="#i-quant"/></svg><span>Quantize</span></button>
+        <button data-view="knowledge" class="nav-btn"><svg><use href="#i-book"/></svg><span>Knowledge</span></button>
+        <button data-view="skills" class="nav-btn"><svg><use href="#i-spark"/></svg><span>Skills</span></button>
+        <button data-view="jobs" class="nav-btn"><svg><use href="#i-jobs"/></svg><span>Jobs</span><span class="nav-badge hidden" id="jobsBadge"></span></button>
+        <button data-view="notifications" class="nav-btn"><svg><use href="#i-bell"/></svg><span>Notifications</span><span class="nav-badge hidden" id="notifyBadge"></span></button>
+        <button data-view="api" class="nav-btn"><svg><use href="#i-api"/></svg><span>API</span></button>
+        <button data-view="settings" class="nav-btn"><svg><use href="#i-settings"/></svg><span>Settings</span></button>
+      </nav>
+
+      <div class="side-scroll">
+        <div class="side-block">
+          <div class="side-block-head">
+            <span>Projects</span>
+            <button class="icon-btn" id="newProjectBtn" title="New project"><svg><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="project-list" id="projectList"></div>
+        </div>
+        <div class="side-block chats-block">
+          <div class="side-block-head">
+            <span id="chatListLabel">Chats</span>
+            <button class="icon-btn" id="newChatSideBtn" title="New chat"><svg><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="side-search">
+            <svg><use href="#i-search"/></svg>
+            <input id="chatSearch" placeholder="Search chats" autocomplete="off">
+          </div>
+          <div class="chat-list" id="chatList"></div>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <div class="mini-stat"><span id="sideModels">0</span> models · <span id="sideJobs">0</span> jobs</div>
+        <button class="icon-btn" id="quickThemeBtn" title="Switch light / dark theme"><svg id="quickThemeIcon"><use href="#i-sun"/></svg></button>
+        <button class="icon-btn" id="sideRefresh" title="Refresh"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </aside>
+
+    <div class="app-content">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="sidebarOpen" title="Open sidebar"><svg><use href="#i-menu"/></svg></button>
+        <button class="icon-btn sidebar-expand" id="sidebarExpandBtn" title="Show sidebar"><svg><use href="#i-chevronright"/></svg></button>
+        <div class="topbar-crumb" id="topbarCrumb">Chat</div>
+        <div class="top-status">
+          <button class="icon-btn topbar-bell" id="topbarBell" title="Notifications"><svg><use href="#i-bell"/></svg><span class="topbar-bell-badge hidden" id="topbarBellBadge">0</span></button>
+          <button class="status-chip" id="backendChip" title="Loaded model">
+            <span class="dot"></span><span class="chip-label">No model</span>
+          </button>
+          <button class="status-chip subtle" id="hwChip" title="Hardware">
+            <svg class="mini-icon"><use href="#i-gpu"/></svg><span class="chip-label">—</span>
+          </button>
+        </div>
+      </header>
+
+  <div class="banner hidden" id="offlineBanner">
+    <svg><use href="#i-warning"/></svg>
+    <span id="offlineText">Connecting to the LM Runner server…</span>
+    <button class="btn tiny" id="reconnectBtn">Reconnect</button>
+  </div>
+
+  <main class="main">
+    <!-- ============================================================ CHAT -->
+    <section class="view active" id="view-chat">
+      <div class="chat-layout">
+        <div class="chat-main">
+          <header class="chat-head">
+            <div class="chat-title-wrap">
+              <button class="icon-btn mobile-only" id="chatSideToggle2"><svg><use href="#i-menu"/></svg></button>
+              <div>
+                <div class="chat-title" id="chatTitle">New chat</div>
+                <div class="chat-sub" id="chatSub">Local model · private by default</div>
+              </div>
+            </div>
+            <div class="chat-head-actions">
+              <button class="badge project-badge hidden" id="chatProjectBadge" title="Open project"></button>
+              <select id="chatModelSelect" class="select compact" title="Model"></select>
+              <button class="icon-btn" id="renameChatBtn" title="Rename chat"><svg><use href="#i-edit"/></svg></button>
+              <button class="icon-btn" id="chatOptionsBtn" title="Chat settings"><svg><use href="#i-settings"/></svg></button>
+            </div>
+          </header>
+
+          <div class="chat-scroll" id="chatScroll">
+            <div class="messages" id="messages"></div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="gen-progress hidden" id="genProgress">
+              <div class="gen-row">
+                <span class="spinner"></span>
+                <span class="gen-text" id="genText">Generating…</span>
+                <span class="gen-actions">
+                  <button class="btn tiny" id="genPauseBtn"><svg><use href="#i-pause"/></svg>Pause</button>
+                  <button class="btn tiny hidden" id="genResumeBtn"><svg><use href="#i-play"/></svg>Resume</button>
+                  <button class="btn tiny danger-ghost hidden" id="genCancelBtn"><svg><use href="#i-stop"/></svg>Stop</button>
+                </span>
+              </div>
+              <div class="bar"><div class="bar-fill" id="genBar"></div></div>
+            </div>
+
+            <div class="composer" id="composer">
+              <div class="composer-tools">
+                <button class="chip" id="attachBtn" title="Attach files to this message">
+                  <svg><use href="#i-paperclip"/></svg>Attach
+                </button>
+                <button class="chip" id="agentToggle" title="Agent mode: web, files, RAG tools">
+                  <svg><use href="#i-spark"/></svg>Agent
+                </button>
+                <button class="chip" id="webToggle" title="Search the web before answering">
+                  <svg><use href="#i-search"/></svg>Web
+                </button>
+                <div class="menu" id="ragMenu">
+                  <button class="chip menu-trigger" data-menu="ragMenu">
+                    <svg><use href="#i-book"/></svg>Knowledge<span class="count hidden" id="ragCount"></span>
+                    <svg class="caret"><use href="#i-chevrondown"/></svg>
+                  </button>
+                  <div class="menu-panel" id="ragMenuPanel"></div>
+                </div>
+                <div class="menu" id="skillMenu">
+                  <button class="chip menu-trigger" data-menu="skillMenu">
+                    <svg><use href="#i-spark"/></svg>Skills<span class="count hidden" id="skillCount"></span>
+                    <svg class="caret"><use href="#i-chevrondown"/></svg>
+                  </button>
+                  <div class="menu-panel" id="skillMenuPanel"></div>
+                </div>
+                <span class="slash-hint">/<span>skill</span> in a message</span>
+              </div>
+              <div class="attach-chips hidden" id="attachChips"></div>
+              <textarea id="chatInput" rows="1" placeholder="Ask anything…  (Tamil or English)"></textarea>
+              <div class="composer-bottom">
+                <span class="hint">Enter to send · Shift+Enter for a new line</span>
+                <button class="send-btn" id="sendBtn"><svg><use href="#i-send"/></svg><span>Send</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== MODELS -->
+    <section class="view" id="view-models">
+      <div class="page-head">
+        <div>
+          <h1>Models</h1>
+          <p>Download from Hugging Face, import GGUF files, export your models to another machine.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" id="scanModelsBtn"><svg><use href="#i-refresh"/></svg>Scan</button>
+          <button class="btn" id="importModelBtn"><svg><use href="#i-upload"/></svg>Import</button>
+          <button class="btn primary" id="hfSearchFocus"><svg><use href="#i-search"/></svg>Hugging Face</button>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="hwStrip"></div>
+      <div id="modelAlerts" class="stack"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Installed models</h2>
+            <p id="installedSub">No models yet.</p>
+          </div>
+          <div class="segmented" id="modelFilter">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="gguf">GGUF</button>
+            <button data-filter="repo">Raw repos</button>
+          </div>
+        </div>
+        <div id="installedModels" class="model-list"></div>
+      </div>
+
+      <div class="panel" id="hfSearchPanel">
+        <div class="panel-head">
+          <div>
+            <h2>Hugging Face search</h2>
+            <p>Hardware compatibility is checked before every download.</p>
+          </div>
+          <label class="switch-row small"><input type="checkbox" id="hfGgufOnly"><span>GGUF only</span></label>
+        </div>
+        <div class="search-row">
+          <div class="input-icon">
+            <svg><use href="#i-search"/></svg>
+            <input id="hfQuery" placeholder="Search models, e.g. Qwen2.5, Tamil LM, Gemma GGUF…" autocomplete="off">
+          </div>
+          <button class="btn primary" id="hfSearchBtn">Search</button>
+        </div>
+        <div class="search-row small-gap">
+          <div class="input-icon">
+            <svg><use href="#i-api"/></svg>
+            <input id="hfUrl" placeholder="Or paste a Hugging Face URL / org/repo id" autocomplete="off">
+          </div>
+          <button class="btn" id="hfUrlBtn">Inspect</button>
+        </div>
+        <div id="hfResults" class="hf-results"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= QUANTIZE -->
+    <section class="view" id="view-quantize">
+      <div class="page-head">
+        <div>
+          <h1>Quantize</h1>
+          <p>Any HF repo or GGUF → any bit width. Start from F16 for best quality; re-quantizing a Q4/Q5/Q8 file is allowed with a quality warning.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" id="quantRefresh"><svg><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipe-step"><span class="pipe-num">1</span><div><b>Original HF repo</b><small>or F16 / BF16 GGUF</small></div></div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">2</span><div><b>F16 GGUF</b><small>convert_hf_to_gguf.py</small></div></div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">3</span><div><b>Imatrix</b><small>optional calibration</small></div></div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">4</span><div><b>2–8 bit GGUF</b><small>llama-quantize</small></div></div>
+      </div>
+
+      <div id="quantToolchain"></div>
+
+      <div class="quant-layout">
+        <div class="panel quant-form">
+          <h2>New quantization</h2>
+          <div class="segmented wide" id="quantSourceTabs">
+            <button class="active" data-source="model">Installed model</button>
+            <button data-source="hf">Hugging Face repo</button>
+          </div>
+
+          <div id="quantModelSource">
+            <label class="field">
+              <span>Source model <small>raw HF folder or any GGUF</small></span>
+              <select id="quantSourceModel" class="select"></select>
+            </label>
+            <p class="field-note" id="quantSourceNote">F16/BF16 sources give the best quality. Already-quantized files can be re-quantized with a warning.</p>
+          </div>
+          <div id="quantHfSource" class="hidden">
+            <label class="field">
+              <span>Hugging Face URL or repo id</span>
+              <input id="quantRepoInput" placeholder="e.g. Qwen/Qwen2.5-1.5B-Instruct">
+            </label>
+            <p class="field-note">The raw safetensors weights will be downloaded, converted to F16, then quantized.</p>
+          </div>
+
+          <div class="field">
+            <span>Quantization type <small id="quantBitNote">choose a bit width</small></span>
+            <div class="quant-grid" id="quantGrid"></div>
+            <label class="field" style="margin-top:10px"><span>Custom llama-quantize type <small>optional — overrides the cards</small></span>
+              <input id="quantCustom" placeholder="e.g. IQ4_XS, Q5_K_S, Q2_K_S…" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="form-grid two">
+            <label class="field"><span>Output name</span><input id="quantOutName" placeholder="auto"></label>
+            <label class="field"><span>Threads</span><input id="quantThreads" type="number" min="1" placeholder="auto"></label>
+          </div>
+
+          <label class="switch-row"><input type="checkbox" id="quantImatrix"><span>Use imatrix (better 2–3 bit quality)</span></label>
+          <div id="imatrixOptions" class="subpanel hidden">
+            <label class="field"><span>Calibration file path <small>optional if you paste text</small></span><input id="quantCalibrationPath" placeholder="F:\path\calibration.txt"></label>
+            <label class="field"><span>Calibration text</span><textarea id="quantCalibrationText" rows="5" placeholder="Paste domain text: Tamil, code, medical, legal…"></textarea></label>
+          </div>
+
+          <div class="estimate-row" id="quantEstimate"></div>
+          <div class="form-actions">
+            <button class="btn primary large" id="startQuantBtn"><svg><use href="#i-quant"/></svg>Start quantization</button>
+            <span class="hint">Runs in the background. You can close the window.</span>
+          </div>
+        </div>
+
+        <aside class="panel quant-jobs">
+          <div class="panel-head compact"><h2>Active quantizations</h2></div>
+          <div id="quantJobs"></div>
+          <div class="notice small">
+            <svg><use href="#i-warning"/></svg>
+            <span>Re-quantizing an already-quantized GGUF is allowed, but it can only lose quality. Choose an F16 source when possible.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================== KNOWLEDGE -->
+    <section class="view" id="view-knowledge">
+      <div class="page-head">
+        <div>
+          <h1>Knowledge</h1>
+          <p>Local RAG with BM25 search. Add text, Markdown, code, PDF or DOCX files.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn primary" id="newKbBtn"><svg><use href="#i-plus"/></svg>New knowledge base</button>
+        </div>
+      </div>
+
+      <div class="kb-layout">
+        <aside class="panel kb-list-panel">
+          <div class="panel-head compact"><h2>Knowledge bases</h2></div>
+          <div id="kbList" class="kb-list"></div>
+        </aside>
+        <div class="panel kb-detail" id="kbDetail">
+          <div class="empty-state">
+            <svg><use href="#i-book"/></svg>
+            <h3>Select a knowledge base</h3>
+            <p>Create one, upload files, then enable it in chat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== SKILLS -->
+    <section class="view" id="view-skills">
+      <div class="page-head">
+        <div>
+          <h1>Skills</h1>
+          <p>Markdown instructions in <code>skills/*.md</code>. Invoke with <code>/skill-id</code> in chat.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn primary" id="newSkillBtn"><svg><use href="#i-plus"/></svg>New skill</button>
+        </div>
+      </div>
+      <div id="skillsGrid" class="skills-grid"></div>
+    </section>
+
+    <!-- ============================================================= JOBS -->
+    <section class="view" id="view-jobs">
+      <div class="page-head">
+        <div>
+          <h1>Background jobs</h1>
+          <p>Downloads, conversions, quantizations and generations keep running while this window is closed.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" id="jobsRefresh"><svg><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+      </div>
+      <div class="job-filters">
+        <div class="segmented" id="jobStatusFilter">
+          <button class="active" data-status="">All</button>
+          <button data-status="running">Running</button>
+          <button data-status="paused">Paused</button>
+          <button data-status="done">Done</button>
+          <button data-status="error">Failed</button>
+        </div>
+        <select id="jobTypeFilter" class="select compact">
+          <option value="">All types</option>
+          <option value="generation">Chat</option>
+          <option value="download">Download</option>
+          <option value="quantize">Quantize</option>
+          <option value="import">Import</option>
+          <option value="backend_install">Backend</option>
+          <option value="toolchain_install">Toolchain</option>
+        </select>
+      </div>
+      <div id="jobsList" class="jobs-list"></div>
+    </section>
+
+    <!-- ====================================================== NOTIFICATIONS -->
+    <section class="view" id="view-notifications">
+      <div class="page-head">
+        <div>
+          <h1>Notifications</h1>
+          <p>Background job results and important app events. Popups are optional and stay off until you enable them.</p>
+        </div>
+        <div class="page-actions">
+          <label class="switch-row small notify-popup-switch" title="Show a popup when a notification arrives">
+            <input type="checkbox" id="notifyPopupToggle"><span>Show popups</span>
+          </label>
+          <button class="btn" id="notifyMarkAll"><svg><use href="#i-check"/></svg>Mark all read</button>
+          <button class="btn danger-ghost" id="notifyClear"><svg><use href="#i-trash"/></svg>Clear</button>
+        </div>
+      </div>
+      <div class="notify-toolbar">
+        <div class="segmented" id="notifyFilter">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="unread">Unread</button>
+          <button data-filter="job">Jobs</button>
+          <button data-filter="error">Errors</button>
+        </div>
+        <span class="hint" id="notifyCount"></span>
+      </div>
+      <div id="notifyList" class="notify-list"></div>
+    </section>
+
+    <!-- ============================================================== API -->
+    <section class="view" id="view-api">
+      <div class="page-head">
+        <div>
+          <h1>OpenAI-compatible API</h1>
+          <p>Point any OpenAI client at LM Runner. Works with local GGUF models.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn" href="/docs" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg>API docs</a>
+        </div>
+      </div>
+
+      <div class="api-grid">
+        <div class="panel">
+          <h2>Connection</h2>
+          <label class="field"><span>Base URL</span><div class="copy-field"><input id="apiBaseUrl" readonly><button class="icon-btn" data-copy-target="apiBaseUrl"><svg><use href="#i-copy"/></svg></button></div></label>
+          <label class="field"><span>API key <small>optional — protects /api and /v1</small></span><div class="copy-field"><input id="apiKeyField" type="password" placeholder="No key set"><button class="btn tiny" id="saveApiKeyBtn">Save</button></div></label>
+          <p class="field-note">When a key is set, send it as <code>Authorization: Bearer &lt;key&gt;</code> or <code>X-API-Key</code>. The key is stored locally in SQLite.</p>
+          <div id="apiKeyStatus" class="inline-status"></div>
+          <hr class="sep">
+          <h2>Endpoints</h2>
+          <div class="endpoint-list">
+            <div><span class="method get">GET</span><code>/v1/models</code></div>
+            <div><span class="method post">POST</span><code>/v1/chat/completions</code></div>
+            <div><span class="method post">POST</span><code>/v1/completions</code></div>
+            <div><span class="method post">POST</span><code>/v1/embeddings</code></div>
+            <div><span class="method get">GET</span><code>/api/health</code></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head compact">
+            <h2>Quick start</h2>
+            <div class="segmented" id="snippetTabs">
+              <button class="active" data-lang="python">Python</button>
+              <button data-lang="curl">curl</button>
+              <button data-lang="js">JavaScript</button>
+            </div>
+          </div>
+          <div class="code-block" id="apiSnippet"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Desktop app</h2>
+          <p class="muted">Create a desktop shortcut that starts the background server and opens an Edge app window — no installer.</p>
+          <div class="form-actions">
+            <button class="btn primary" id="installShortcutBtn"><svg><use href="#i-zap"/></svg>Install desktop shortcut</button>
+            <button class="btn" id="openModelsFolder"><svg><use href="#i-folder"/></svg>Models folder</button>
+          </div>
+          <label class="switch-row"><input type="checkbox" id="autostartToggle"><span>Start server at Windows login</span></label>
+          <div class="folder-grid">
+            <button class="btn tiny ghost" data-open-folder="data"><svg><use href="#i-folder"/></svg>Data</button>
+            <button class="btn tiny ghost" data-open-folder="logs"><svg><use href="#i-folder"/></svg>Logs</button>
+            <button class="btn tiny ghost" data-open-folder="workspace"><svg><use href="#i-folder"/></svg>Agent workspace</button>
+            <button class="btn tiny ghost" data-open-folder="exports"><svg><use href="#i-folder"/></svg>Exports</button>
+          </div>
+          <hr class="sep">
+          <h2>Security</h2>
+          <p class="muted small-text">The server binds to <code>127.0.0.1</code> by default. If you expose it on a VPS, set an API key and use a reverse proxy with HTTPS.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="page-head">
+        <div>
+          <h1>Settings</h1>
+          <p>Inference defaults, hardware, providers and storage.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" id="reloadSettingsBtn"><svg><use href="#i-refresh"/></svg>Reload</button>
+          <button class="btn primary" id="saveSettingsBtn"><svg><use href="#i-check"/></svg>Save settings</button>
+        </div>
+      </div>
+      <div id="settingsRoot" class="settings-root"></div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <input type="file" id="kbFileInput" multiple class="hidden" accept=".txt,.md,.markdown,.pdf,.docx,.html,.htm,.json,.csv,.py,.js,.ts,.yaml,.yml,.toml,.xml,.log,.tex,.sql,.sh,.bat,.ps1,.java,.c,.cpp,.h,.rs,.go,.rb,.php">
+  <input type="file" id="skillFileInput" multiple class="hidden" accept=".md">
+  <input type="file" id="attachInput" multiple class="hidden" accept=".txt,.md,.markdown,.pdf,.docx,.html,.htm,.json,.csv,.py,.js,.ts,.tsx,.jsx,.yaml,.yml,.toml,.ini,.cfg,.xml,.log,.tex,.sql,.sh,.bat,.ps1,.java,.c,.cpp,.h,.hpp,.rs,.go,.rb,.php,.png,.jpg,.jpeg,.webp,.gif,.bmp">
+
+  <script src="/js/core.js?v=20261112"></script>
+  <script src="/js/projects.js?v=20261112"></script>
+  <script src="/js/chat.js?v=20261112"></script>
+  <script src="/js/models.js?v=20261112"></script>
+  <script src="/js/quantize.js?v=20261112"></script>
+  <script src="/js/knowledge.js?v=20261112"></script>
+  <script src="/js/skills.js?v=20261112"></script>
+  <script src="/js/jobs.js?v=20261112"></script>
+  <script src="/js/settings.js?v=20261112"></script>
+  <script src="/js/app.js?v=20261112"></script>
+</body>
+</html>

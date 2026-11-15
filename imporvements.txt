@@ -1,0 +1,17 @@
+fix this bugs 
+=========================
+
+1- quantision not working check it Quantize to Failed RuntimeError: GGUF conversion failed. Check the job logs for details
+
+2- make a minimize btn for the slider window 
+
+3- agentic system not working it say it can't run commands in system 
+
+4- app want run in bg and show the icon in hiden icons like other bg apps in tray 
+
+5- new chat btn widh is too hig make smaler bcus eit crosif hte slider window
+
+6- make a nw sections for see notfication donot show notification ay time i want see popup when i want see it in the popup section 
+
+chaeck the are all  the functions are working if not then debug them.other thinck are super!!!! app has 85% completer 
+

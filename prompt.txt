@@ -1,0 +1,38 @@
+create a new tool for run llm in local like lm studio and ollama ut some changes and new idea impliments
+lear lm studio and llama.cpp , ollama archituctrur from websites here is the ideas i have :
+
+1- i can clone any hf model repositoys and quantize it to any bit size i have menton how it works? in quantixer-prompt-idea.txt file
+
+2- i can use it with cli and web gui or app gui 
+
+3- i want see progrss % and progrss bar for find how is the progrss going for model weidt loading & prompt Task progrss
+
+4- when i enter raw repo (not quantized gguf file havnot repo) url before clone it want say that model is that model is ok for my laptop specifications or not for very addvased and latest quantization bit size if it is nor ok for laptop then i want block that repo for cloning if it is can run but it is slow like lm studio meadum level model then it is ok but alert want shoow
+
+5- can accses that llm with api
+
+6- can run it as a agentic system like copaw with web ui or app 
+
+7- run app without installer only with shortcut icon in desktop window
+
+8- i can add Files for Rag system and Add skill.md files for / skills
+
+9- can allow wen serch when laptop in online
+
+10- i mustn't stop the prompt progress when emergency shut down or the prompt get long time. i can push the prompt use push btn and conitue after useing laptop agin 
+
+11- when i run the llm runner tool in vps then i can continue the prompt works in bg i mustn't still open the web ui altime 
+
+12- i can download  a model and quanize it usse this tool  then i can move it from the models folder to another system and run it in that system too
+
+13- i can import quantized gguf file or cloned normal model repo from storage to the toolla nd do all works in the llm runner tool
+
+14- i can run any bit quanitzed models in this tool 
+
+15- i can serch models from hf in same tool ui or i can add urls from hf wensite
+
+16- full model weidt want load in only gpu vram not in normal ram 
+
+17- i can use notonly local llm butalso i can connect extranel api for llms for agentic ai system 
+
+so amke this tool and create a shortcut icon in my dektop window

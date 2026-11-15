@@ -1,0 +1,58 @@
+Ok this is the full method to quantize *ANY* HuggingFace repo to 2-bit / 3-bit GGUF.
+
+You need 2 steps: *HF -> F16 GGUF -> Q2/Q3 GGUF*
+
+You can't quantize from Q4, you must start from original model.
+
+### Full Setup (One time)
+# 1. Clone llama.cpp
+git clone https://github.com/ggerganov/llama.cpp
+cd llama.cpp
+
+# 2. Create python env
+pip install -r requirements.txt
+pip install huggingface_hub transformers
+
+# 3. Build quantize tool (you already have it)
+# On Windows you already have llama-quantize.exe
+### Step 1: Download ANY HF model to F16 GGUF
+
+Example: `Timegravity/tamil-lm-2b-instruct` or any model like `Qwen/Qwen2-0.5B`
+# Download HF model
+huggingface-cli download Timegravity/tamil-lm-2b-instruct --local-dir ./tamil-2b-original
+
+# Convert to F16 GGUF
+python convert_hf_to_gguf.py ./tamil-2b-original --outfile tamil-2b-F16.gguf
+This `F16.gguf` will be ∼4-5GB for 2B model. This is your base.
+
+### Step 2: Quantize F16 to ANY bit
+
+Now from that F16 you can make any quant:
+# Super small 2-bit (600MB)
+./llama-quantize tamil-2b-F16.gguf tamil-2b-Q2_K.gguf Q2_K
+
+# Best balance 3-bit (900MB) - RECOMMENDED FOR YOU
+./llama-quantize tamil-2b-F16.gguf tamil-2b-Q3_K_M.gguf Q3_K_M
+
+# Best quality low-bit (IQ quants - need imatrix)
+./llama-quantize tamil-2b-F16.gguf tamil-2b-IQ3_M.gguf IQ3_M
+./llama-quantize tamil-2b-F16.gguf tamil-2b-IQ2_M.gguf IQ2_M
+*List of quants you can use:*
+`Q2_K, Q3_K_S, Q3_K_M, Q3_K_L, Q4_K_M, Q5_K_M, Q6_K, Q8_0, IQ2_XS, IQ2_S, IQ2_M, IQ3_M`
+
+### For BEST 2-bit Quality (imatrix method):
+
+For Q2 to not lose quality, you need imatrix:
+# 1. Create imatrix file from sample data
+./llama-imatrix -m tamil-2b-F16.gguf -f some-tamil-text.txt -o imatrix.dat
+
+# 2. Quant with imatrix
+./llama-quantize --imatrix imatrix.dat tamil-2b-F16.gguf tamil-2b-IQ2_M.gguf IQ2_M
+### Easiest shortcut - No coding:
+
+If you don't want to do all this, use this HuggingFace Space:
+*https://huggingface.co/spaces/ggml-org/gguf-my-repo*
+
+Just paste any HF repo name -> it will auto convert to all GGUF quants (Q2 to Q8) for you.
+
+Tell me which HF repo you want to quantize? I'll give you exact one-line command.

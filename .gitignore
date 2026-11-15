@@ -1,0 +1,28 @@
+# --- model weights & downloads (huge, never commit) ---
+models/
+
+# --- runtime state: database, logs, caches, downloaded binaries ---
+# data/lmrunner.db stores the API key / HF token / provider keys, so it stays private.
+data/
+
+# --- python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- desktop shortcut / autostart artifacts ---
+*.lnk
+
+# --- OS & editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
